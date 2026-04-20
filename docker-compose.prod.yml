@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  trading-bot:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: polymarket-bot-prod
+    restart: always
+    env_file:
+      - .env
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    # Production logs should be handled by a logger, not debug prints
+    environment:
+      - LOG_LEVEL=INFO
+      - DEBUG=False
